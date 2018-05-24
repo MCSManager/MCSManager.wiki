@@ -14,9 +14,9 @@
 <!-- 用户名输入框和密码输入框和按钮的id是固定的，也是必须的-->
 <!-- 调用 MCSERVER.btnLogin() 即可执行登录过程，将会自动获取相应id的值，状态返回到按钮上-->
 <p>用户名</p>
-<input id="login-userid" type="text" placeholder="账号密码" />
+<input id="login-userid" type="text" placeholder="账号" />
 <p>密码</p>
-<input id="login-passwd" type="password" placeholder="账号密码"  />
+<input id="login-passwd" type="password" placeholder="密码"  />
 <button id="login-button" class="mbutton" onclick="MCSERVER.btnLogin()">登录</button>
 ```
 
