@@ -30,7 +30,7 @@
  node app.js #或 npm start
 ```
 ## 放行端口
-如果遇到了无法打开端口的问题，大概是因为 `iptables` 或者 `firewall` 没放行端口。这里说一下`iptables`如何放行端口(窝不会用firewall)
+如果遇到了无法打开端口的问题，大概是因为 `iptables` 或者 `firewall` 没放行端口。这里说一下`iptables`如何放行端口：
 ``` bash
  nano /etc/sysconfig/iptables
 ```
