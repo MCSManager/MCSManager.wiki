@@ -1,5 +1,7 @@
 这页 wiki 将为你提供一个 Docker 整体的解决方案。
 
+仅供参考。
+
 但是遗憾的是，目前我们还没有提供单个端之间的 Docker 虚拟化，但是你可以为所有搭建一个整体化的虚拟化容器，这样可以保障你的宿主机安全，但是各个服务端之间依然还是不完全安全的，你出租给某人整个面板时可以考虑此方案。
 
 > 部分代码引用自: @XiLingHost
@@ -7,8 +9,7 @@
 你可以这样编写 `Dockerfile` 文件:
 ```Dockerfile
 FROM node:latest
-RUN echo "deb http://http.debian.net/debian jessie-backports main" > /etc/apt/sources.list.d/jessie-backports.list
-RUN apt-get update && apt-get install -t jessie-backports openjdk-8-jdk -y
+RUN apt-get update && apt-get install openjdk-8-jdk -y
 WORKDIR /opt
 RUN git clone https://github.com/Suwings/MCSManager.git
 WORKDIR /opt/MCSManager
@@ -35,4 +36,28 @@ CMD npm start
 **运行容器**
 
 运行的时候用 -p 来添加端口映射即可，这个需要映射的端口是你的 Minecraft 服务端的端口。
+
+
+**docker-compose**
+另外建议使用 `docker-compose` 进行部署，提供一个可用的 `docker-compose.yml`
+```
+version: "3"
+services:
+
+ app:
+  image: mcsmanager
+  volumes:
+   - ./server:/opt/MCSManager/server
+   - ./users:/opt/MCSManager/users
+  ports:
+   - "86:23333"
+   - "25565:25565"
+   - "25566:25566"
+  restart: always
+  privileged: true
+```
+
+这个docker-compose.yml在部署前需要先在本地build上面的Dockerfile，tag为mcsmanager:latest，其中latest可省略。
+感谢 @XiLingHost 提供相关资料。
+
 
