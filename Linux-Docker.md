@@ -39,7 +39,9 @@ CMD npm start
 
 
 **docker-compose**
+
 另外建议使用 `docker-compose` 进行部署，提供一个可用的 `docker-compose.yml`
+
 ```
 version: "3"
 services:
