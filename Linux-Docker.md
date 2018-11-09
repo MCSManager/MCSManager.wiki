@@ -30,7 +30,7 @@ git clone https://github.com/suwings/mcsmanager
 很简单，接下来只需要关联目录并且启动。将现实的 `/opt/mcsmnager/` 挂载到容器的 `/mcsm/` 目录下。
 
 ```bash
-docker run -it -v /opt/mcsmanager/:/opt/mcsm/ --net="host" -w /opt/mcsm/ mcsmanager-docker /bin/bash
+docker run -it -v /opt/mcsmanager/:/opt/mcsm/ --net="host" -w /opt/mcsm/ mcsm_docker /bin/bash
 npm install --production
 node app.js
 ```
