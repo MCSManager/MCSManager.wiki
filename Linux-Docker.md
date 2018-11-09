@@ -59,6 +59,8 @@ docker run -d -v /opt/mcsmanager/:/opt/mcsm/ -p 23333:23333 mcsm_docker node app
 
 **至此，这是一个相对于较为好的方法，可以保证你的宿主机其他文件，程序安全，影响范围只限于当前软件目录而已。**
 
+<br />
+<br />
 
 ## docker-compose 
 
