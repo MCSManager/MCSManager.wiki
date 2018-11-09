@@ -41,7 +41,7 @@ node app.js
 
 ### 下次运行命令
 
-*使用宿主机网络运行 (推荐此方法，有少许网络安全隐患)**
+**使用宿主机网络运行 (推荐此方法，有少许网络安全隐患)**
 ```bash
 docker run -d -v /opt/mcsmanager/:/opt/mcsm/ --net="host" mcsm_docker node app.js
 ```
@@ -62,7 +62,7 @@ docker run -d -v /opt/mcsmanager/:/opt/mcsm/ -p 23333:23333 mcsm_docker node app
 <br />
 <br />
 
-## docker-compose 
+## 使用 Docker-compose 
 
 **这是一个可选方案，不一定每个人都需要。**
 
