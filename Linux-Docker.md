@@ -41,12 +41,12 @@ node app.js
 
 ### 下次运行命令
 
-**同用宿主机网络运行 (推荐，有少许网络安全隐患)**
+*使用宿主机网络运行 (推荐此方法，有少许网络安全隐患)**
 ```bash
 docker run -d -v /opt/mcsmanager/:/opt/mcsm/ --net="host" mcsm_docker node app.js
 ```
 
-**只映射 `23333` 端口运行 (安全，但 FTP 功能不能正常使用)**
+**只暴露 `23333` 端口运行 (安全，但 FTP 功能不能正常使用)**
 ```bash
 docker run -d -v /opt/mcsmanager/:/opt/mcsm/ -p 23333:23333 mcsm_docker node app.js
 ```
