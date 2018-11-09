@@ -2,7 +2,7 @@
 
 想为宿主机提供一个安全舒适的环境吗？用 Docker 很简单就可以保证不会因为某些的误操作导致宿主机的安全。
 
-### Docker 简单方案
+## Docker 简单方案
 
 **编写 Dockerfile 文件**
 
@@ -60,7 +60,7 @@ docker run -d -v /opt/mcsmanager/:/opt/mcsm/ -p 23333:23333 mcsm_docker node app
 **至此，这是一个相对于较为好的方法，可以保证你的宿主机其他文件，程序安全，影响范围只限于当前软件目录而已。**
 
 
-### docker-compose 
+## docker-compose 
 
 **这是一个可选方案，不一定每个人都需要。**
 
