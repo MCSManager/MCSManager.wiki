@@ -15,7 +15,7 @@ WORKDIR /opt/mcsm
 
 构建。这需要一段时间。
 ```bash
-docker build -t mcsm_docker:v8 .
+docker build -t mcsm_docker .
 ```
 
 **拉取 Mcsmanager 代码**
@@ -35,19 +35,20 @@ npm install --production
 node app.js
 ```
 
-关闭程序只需要 `ctrl+c` 即可，然后 `exit` 退出容器。
+- 关闭程序只需要 `ctrl+c` 即可，然后 `exit` 退出容器。
 
+<br />
 
-**以后运行方法**
+### 下次运行命令
 
 **同用宿主机网络运行 (推荐，有少许安全隐患)**
 ```bash
-docker run -d -v /opt/mcsmanager/:/mcsm/ --net="host" -w /mcsm/ node node app.js
+docker run -d -v /opt/mcsmanager/:/opt/mcsm/ --net="host" -w /opt/mcsm/ mcsm_docker node app.js
 ```
 
-只映射 `23333` 端口 前台运行 (FTP 功能不能正常使用)：
+**只映射 `23333` 端口 前台运行 (FTP 功能不能正常使用)**
 ```bash
-docker run -d -v /opt/mcsmanager/:/mcsm/ -p 23333:23333 -w /mcsm/ node node app.js
+docker run -d -v /opt/mcsmanager/:/opt/mcsm/ -p 23333:23333 -w /opt/mcsm/ mcsm_docker node app.js
 ```
 
 `docker ps` 即可查看目前运行的容器
@@ -56,7 +57,7 @@ docker run -d -v /opt/mcsmanager/:/mcsm/ -p 23333:23333 -w /mcsm/ node node app.
 
 更多命令学习，请参阅相关教程或文档。
 
-至此，这是一个相对于较为好的方法，可以保证你的宿主机其他文件，程序安全，影响范围只限于当前软件目录而已。
+**至此，这是一个相对于较为好的方法，可以保证你的宿主机其他文件，程序安全，影响范围只限于当前软件目录而已。**
 
 
 ### docker-compose 
