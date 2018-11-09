@@ -16,22 +16,17 @@ cd /opt/
 git clone https://github.com/suwings/mcsmanager
 ```
 
-**在容器中运行**
+**在容器中初次环境配置**
 
-很简单，你已经完成了环境构建，接下来只需要关联目录并且启动。将现实的 `/opt/mcsmnager/` 挂载到容器的 `/mcsm/` 目录下。
+很简单，接下来只需要关联目录并且启动。将现实的 `/opt/mcsmnager/` 挂载到容器的 `/mcsm/` 目录下。
 
 ```bash
 docker run -it -v /opt/mcsmanager/:/mcsm/ -p 23333:23333 node /bin/bash
-```
-
-**在容器中构建**
-```bash
-# 当前命令在 Docker 容器中执行
 cd /mcsm/
 npm install --production
 ```
 
-**运行**
+**初次运行**
 ```bash
 node app.js
 ```
