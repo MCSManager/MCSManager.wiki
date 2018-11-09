@@ -30,7 +30,7 @@ git clone https://github.com/suwings/mcsmanager
 很简单，接下来只需要关联目录并且启动。将现实的 `/opt/mcsmnager/` 挂载到容器的 `/mcsm/` 目录下。
 
 ```bash
-docker run -it -v /opt/mcsmanager/:/opt/mcsm/ --net="host" -w /opt/mcsm/ mcsm_docker /bin/bash
+docker run -it -v /opt/mcsmanager/:/opt/mcsm/ --net="host" mcsm_docker /bin/bash
 npm install --production
 node app.js
 ```
@@ -43,12 +43,12 @@ node app.js
 
 **同用宿主机网络运行 (推荐，有少许安全隐患)**
 ```bash
-docker run -d -v /opt/mcsmanager/:/opt/mcsm/ --net="host" -w /opt/mcsm/ mcsm_docker node app.js
+docker run -d -v /opt/mcsmanager/:/opt/mcsm/ --net="host" mcsm_docker node app.js
 ```
 
 **只映射 `23333` 端口 前台运行 (FTP 功能不能正常使用)**
 ```bash
-docker run -d -v /opt/mcsmanager/:/opt/mcsm/ -p 23333:23333 -w /opt/mcsm/ mcsm_docker node app.js
+docker run -d -v /opt/mcsmanager/:/opt/mcsm/ -p 23333:23333 mcsm_docker node app.js
 ```
 
 `docker ps` 即可查看目前运行的容器
