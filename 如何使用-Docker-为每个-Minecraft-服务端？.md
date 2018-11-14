@@ -1,0 +1,1 @@
+含有 Docker 的 MCSManager 版本正在测试，过段时间发行正式版本。
