@@ -1,60 +1,67 @@
-这页Wiki是说明如何在Linux下安装和使用MCSM. 
-# CentOS/RedHat系
-## 安装准备环境
-``` bash 
- yum -y install git
- yum -y install nano
-```
-因为 `yum` 源的nodejs太老了，这里选择编译安装
-[Node.js官网](https://nodejs.org)
-``` bash
- yum -y groupinstall "Development Tools"
- yum -y install wget
- wget https://nodejs.org/dist/v8.11.1/node-v8.11.1.tar.gz #截至发布时，nodejs最新稳定版是8.11.1 你可以去nodejs官网下最新的
- tar zxvf node-v8.11.1.tar.gz
- cd node-v8.11.1.tar.gz
- ./configure
- make && make install
-```
-因为是编译安装，耗时长短因配置而异
+安装面板并运行
+-----
+> 如果前面做过请不要再直接跳过这里，否则会有问题。
 
-## 克隆代码
-``` bash
- git clone https://github.com/Suwings/MCSManager.git
+```bash
+# 安装 Node 版本控制工具(若没有 wget，请安装它)
+wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash
+
+# 请关闭终端重新打开或重新连接终端 再依次执行以下命令（重要！）
+
+# 重新打开后：项目支持 8.0.0 版本以上，这里使用最新大版本
+nvm install 12.0.0
+#使用这个版本
+nvm use 12.0.0
+# 克隆仓库(若没有 git，请安装它)
+git clone https://github.com/suwings/mcsmanager.git
+# 进入目录
+cd mcsmanager/
+# 安装依赖库
+npm install
+# 启动面板
+sudo npm start #或 sudo node app.js
 ```
 
-## 安装依赖
-``` bash
- cd MCSManager
- npm install --production
- node app.js #或 npm start
-```
-## 放行端口
-如果遇到了无法打开端口的问题，大概是因为 `iptables` 或者 `firewall` 没放行端口。这里说一下`iptables`如何放行端口：
-``` bash
- nano /etc/sysconfig/iptables
-```
-编辑iptables规则
-添加` -A INPUT -p udp -m state --state NEW -m udp --dport 端口号 -j ACCEPT `
-`Ctrl + x` 保存后
-``` bash
-service iptables restart
-```
-即可
+保持后台运行
+------
+先`Ctrl+C`关闭面板，我们使用 screen 软件来让面板保持后台运行。
 
-# 后台持续运行
-在执行 ` npm start ` 后，若关闭ssh，则程序也会关闭。为了保持后台常驻，这里提供一个解决方案(可用方案或许不止这一个)
-## 使用Screen
-首先安装 `screen`
-``` bash
- yum -y install screen
+```bash
+yum install screen # (Centos)
+apt install screen # (Ubuntu)
+# 创建一个名为 mcsm 的窗口
+screen -S mcsm
+# 在此新终端窗口内启动面板
+sudo npm start #或 sudo node app.js
 ```
-创建一个名为 `MCSM` 的 `screen`
-``` bash
- screen -S MCSM
+直接断开终端连接即可，面板将保持后台运行。
+
+**若要重新控制，请输入命令即可：**
+```bash
+screen -r mcsm
 ```
-在这个screen里执行的程序，在断开程序后也不会被关闭。但若重启服务器，screen 会被关闭。需要重新手动开启。
-若日后需要查看命令台的输出，可以输入如下指令进入screen
-``` bash
- screen -R MCSM
+
+
+端口开放
+------
+面板需要 23333（主功能） 端口与 20010 - 20200（FTP功能）端口区间。
+
+如果你使用阿里云，腾讯云或者服务商，**请进入控制台到防火墙安全组策略，放行以上端口**。
+
+如果依然无法访问，请关闭系统自带防火墙：
+
+```bash
+# 关闭防火墙，依次执行
+systemctl stop firewalld.service
+service iptables stop
 ```
+
+**其他太过复杂操作本教程不提供，请读者有想法的自己搜索。**
+
+<br />
+
+现在，访问 http://你的ip:23333/ 即可进入面板。
+- 默认账号：#master
+- 默认密码: 123456
+- 请及时修改密码。
+
