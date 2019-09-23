@@ -8,10 +8,10 @@ wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash
 
 # 请关闭终端重新打开或重新连接终端 再依次执行以下命令（重要！）
 
-# 重新打开后：项目支持 8.0.0 版本以上，这里使用最新大版本
-nvm install 12.0.0
+# 重新打开后：项目支持 8.0.0 版本以上
+nvm install 11.0.0
 #使用这个版本
-nvm use 12.0.0
+nvm use 11.0.0
 # 克隆仓库(若没有 git，请安装它)
 git clone https://github.com/suwings/mcsmanager.git
 # 进入目录
