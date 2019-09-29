@@ -7,7 +7,6 @@
 
 **Apache 基本配置（Ubuntu 14）**
 ```apache
-Listen 80
 
 # 需要的模块（可能路径会有些不同）
 LoadModule proxy_module /usr/lib/apache2/modules/mod_proxy.so
@@ -44,7 +43,7 @@ MCSERVER.URL = function (url, protocol) {
 将 `var hostName = window.location.host;` 修改为:
 
 ```javascript
-var hostName = 'localhost:8080' //这里的 localhost 修改为你的网站域名或 ip
+var hostName = 'xxx.xxxxxx.com:8080' //这里的 localhost 修改为你的网站域名或 ip
 //切记不要加 http://
 ```
 
