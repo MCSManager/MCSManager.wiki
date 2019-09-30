@@ -43,7 +43,7 @@ MCSERVER.URL = function (url, protocol) {
 将 `var hostName = window.location.host;` 修改为:
 
 ```javascript
-var hostName = 'xxx.xxxxxx.com:8080' //这里的 localhost 修改为你的网站域名或 ip
+var hostName = 'xxx.xxxxxx.com' //这里的 localhost 修改为你的网站域名或 ip
 //切记不要加 http://
 ```
 
