@@ -1,7 +1,9 @@
 这里将告知你如何配置面板与 apache 配置，来达到反向代理的目的。
 
 **相关的 Issues**
+
 https://github.com/Suwings/MCSManager/issues/146
+
 
 **哪些需要代理**
 
