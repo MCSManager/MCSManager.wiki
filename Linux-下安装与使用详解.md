@@ -19,7 +19,8 @@ cd mcsmanager/
 # 安装依赖库
 npm install
 # 启动面板
-sudo npm start #或 sudo node app.js
+npm start 
+# 或 node app.js
 ```
 
 保持后台运行
@@ -32,7 +33,8 @@ apt install screen # (Ubuntu)
 # 创建一个名为 mcsm 的窗口
 screen -S mcsm
 # 在此新终端窗口内启动面板
-sudo npm start #或 sudo node app.js
+npm start 
+# 或 node app.js
 ```
 直接断开终端连接即可，面板将保持后台运行。
 
