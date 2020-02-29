@@ -4,7 +4,7 @@
 
 ```bash
 # 安装 Node 版本控制工具(若没有 wget，请安装它)
-wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash
+wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh | bash
 
 # 请关闭终端重新打开或重新连接终端 再依次执行以下命令（重要！）
 
