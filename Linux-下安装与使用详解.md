@@ -1,4 +1,4 @@
-安装面板并运行
+安装面板并运行(方法一)
 -----
 > 如果前面做过请不要再直接跳过这里，否则会有问题。
 
@@ -8,10 +8,12 @@ wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.34.0/install.sh | bash
 
 # 请关闭终端重新打开或重新连接终端 再依次执行以下命令（重要！）
 
-# 重新打开后：项目支持 8.0.0 版本以上
-nvm install 11.0.0
+# 重新打开后再继续执行：
+nvm install 12.0.0
 #使用这个版本
-nvm use 11.0.0
+nvm use 12.0.0
+# 测试是否安装正常，显示 v12.0.0 则为正常
+node -v
 # 克隆仓库(若没有 git，请安装它)
 git clone https://github.com/suwings/mcsmanager.git
 # 进入目录
@@ -22,7 +24,34 @@ npm install
 npm start 
 # 或 node app.js
 ```
-> 执行第一行命令没有反应或失败？尝试搜索你的系统型号，并且了解相应的node环境安装方法。
+
+安装面板并运行(方法二)
+-----
+```
+# 切换到用户目录
+cd ~
+# 下载淘宝镜像源的node运行环境
+wget https://npm.taobao.org/mirrors/node/v12.0.0/node-v12.0.0-linux-x64.tar.gz
+# 解压
+tar -zxvf node-v12.0.0-linux-x64.tar.gz
+# 链接程序到环境变量中
+ln -s ~/node-v12.0.0-linux-x64/bin/node /usr/bin/node
+ln -s ~/node-v12.0.0-linux-x64/bin/npm /usr/bin/npm
+# 测试是否安装正常，显示 v12.0.0 则为正常
+node -v
+# 克隆仓库(若没有 git，请安装它)
+git clone https://github.com/suwings/mcsmanager.git
+# 进入目录
+cd mcsmanager/
+# 安装依赖库
+npm install
+# 启动面板
+npm start 
+# 或 node app.js
+
+
+```
+
 
 保持后台运行
 ------
