@@ -68,7 +68,7 @@ Step 4.
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
 
-示例文件:
+以下为修改后的示例文件:
 ```javascript
 #PROXY-START/
 location  ~* \.(php|jsp|cgi|asp|aspx)$
