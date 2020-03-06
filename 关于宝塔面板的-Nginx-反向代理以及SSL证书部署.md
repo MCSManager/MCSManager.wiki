@@ -2,9 +2,9 @@
 
 这里将告知你如何配置 宝塔面板 MCSM面板 Nginx反代，来达到反向代理并且使用HTTPS进行访问.
 
-===== 本文相关的链接 =====
+**本文相关的链接**
 
-宝塔面板# https://bt.cn/
+`宝塔面板# https://bt.cn/`
 MCSM# https://github.com/Suwings/MCSManager
 阿里云域名# https://wanwang.aliyun.com/
 阿里云AccessKey# https://help.aliyun.com/document_detail/145787.html?spm=5176.10695662.1996646101.searchclickresult.6b676106MOp96x
