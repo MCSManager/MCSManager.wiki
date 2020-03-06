@@ -8,9 +8,7 @@
 MCSM# https://github.com/Suwings/MCSManager  
 阿里云域名# https://wanwang.aliyun.com/  
 阿里云AccessKey# https://help.aliyun.com/document_detail/145787.html?spm=5176.10695662.1996646101.searchclickresult.6b676106MOp96x  
-https://github.com/Suwings/MCSManager/issues/146  
-
-
+  
 **哪些需要代理**  
   
 面板需要一个 Websocket 链接，一个 http 链接。所以你需要将此两个协议均代理。  
