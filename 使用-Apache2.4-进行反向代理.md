@@ -45,14 +45,10 @@ MCSERVER.URL = function (url, protocol) {
 };
 ```
 
-将 `var hostName = window.location.host;` 修改为:
+这里的**内容无需修改**，只是告诉你如果想配置 https 或者 wss 则需要改这里，由于此处问题出现频繁，特此强调。
 
-```javascript
-var hostName = 'xxx.xxxxxx.com' //这里的 localhost 修改为你的网站域名或 ip
-//切记不要加 http://
-```
 
-**配置完成**
+ **配置完成**
 
 
 使用愉快~
