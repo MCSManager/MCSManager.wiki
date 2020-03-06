@@ -39,7 +39,7 @@ MCSERVER.HTTP_PROTOCOL = 'http://';
 
 MCSERVER.URL = function (url, protocol) {
 	var _protocol = protocol || MCSERVER.HTTP_PROTOCOL;
-	var hostName = window.location.host; //要修改地方
+	var hostName = window.location.host;
 	var openURL = hostName + '/' + url;
 	return _protocol + openURL;
 };
