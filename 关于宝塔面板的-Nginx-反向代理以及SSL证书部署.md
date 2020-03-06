@@ -4,7 +4,7 @@
 
 **本文相关的链接**
 
-`宝塔面板# https://bt.cn/`
+宝塔面板# https://bt.cn/
 MCSM# https://github.com/Suwings/MCSManager
 阿里云域名# https://wanwang.aliyun.com/
 阿里云AccessKey# https://help.aliyun.com/document_detail/145787.html?spm=5176.10695662.1996646101.searchclickresult.6b676106MOp96x
@@ -61,8 +61,8 @@ Step 3.
 Step 4.
 在刚才创建的 "反向代理" 中点击 配置文件
 找到该字句
-location /
-{
+`location /`
+`{`
 在其中添加
 
     proxy_set_header Upgrade $http_upgrade;
