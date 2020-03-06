@@ -68,6 +68,36 @@ Step 4.
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
 
+示例文件:
+`#PROXY-START/`
+`location  ~* \.(php|jsp|cgi|asp|aspx)$`
+`{`
+    `proxy_pass http://mcsm.suwings.top:23333;`
+    `proxy_set_header Host mcsm.suwings.top;`
+    `proxy_set_header X-Real-IP $remote_addr;`
+    `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
+    `proxy_set_header REMOTE-HOST $remote_addr;`
+`}`
+`location /`
+`{`
+    `proxy_pass http://mcsm.suwings.top:23333;`
+    `proxy_set_header Host mcsm.suwings.top;`
+    `proxy_set_header X-Real-IP $remote_addr;`
+    `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
+    `proxy_set_header REMOTE-HOST $remote_addr;`
+    `proxy_set_header Upgrade $http_upgrade;`
+    `proxy_set_header Connection "upgrade";`
+    
+    `add_header X-Cache $upstream_cache_status;`
+    
+    `#Set Nginx Cache`
+    
+    	`add_header Cache-Control no-cache;`
+    `expires 12h;`
+`}`
+
+`#PROXY-END/`
+
 这两条信息.点击保存.至此反向代理环境已配置完成.
 
 ======免费申请并部署SSL证书======
