@@ -36,8 +36,8 @@ MCSERVER.URL = function (url, protocol) {
 };
 ```
 
-*注意*  
-修改为 wss:// 和 https：// 后,本地将无法通过IP连接至面板,只能通过HTTPS开头的域名访问  
+**注意**  
+修改为 `wss://` 和 `https：//` 后,本地将无法通过IP连接至面板,只能通过HTTPS开头的域名访问  
 
 **反向代理的配置**  
   
