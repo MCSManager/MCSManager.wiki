@@ -96,9 +96,8 @@ location /
     	add_header Cache-Control no-cache;
     expires 12h;
 }
-```
 #PROXY-END/
-
+```
 这两条信息.点击保存.至此反向代理环境已配置完成.
 
 ======免费申请并部署SSL证书======
