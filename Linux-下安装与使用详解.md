@@ -9,10 +9,10 @@ wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh | bash
 # 请关闭终端重新打开或重新连接终端 再依次执行以下命令（重要！）
 
 # 重新打开后再继续执行：
-nvm install 12.0.0
+nvm install 12.16.1
 #使用这个版本
-nvm use 12.0.0
-# 测试是否安装正常，显示 v12.0.0 则为正常
+nvm use 12.16.1
+# 测试是否安装正常，显示 v12.16.1 则为正常
 node -v
 # 克隆仓库(若没有 git，请安装它)
 git clone https://github.com/suwings/mcsmanager.git
@@ -24,6 +24,8 @@ npm install
 npm start 
 # 或 node app.js
 ```
+
+注意，请不要选择 12.0.0 版本，此版本有问题，详情: https://github.com/nodejs/node/issues/27379
 
 安装面板并运行(方法二)
 -----
