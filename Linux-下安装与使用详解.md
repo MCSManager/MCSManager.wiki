@@ -33,13 +33,13 @@ npm start
 # 切换到用户目录
 cd ~
 # 下载淘宝镜像源的node运行环境
-wget https://npm.taobao.org/mirrors/node/v12.0.0/node-v12.0.0-linux-x64.tar.gz
+wget https://npm.taobao.org/mirrors/node/v12.16.1/node-v12.16.1-linux-x64.tar.gz
 # 解压
-tar -zxvf node-v12.0.0-linux-x64.tar.gz
+tar -zxvf node-v12.16.1-linux-x64.tar.gz
 # 链接程序到环境变量中
-ln -s ~/node-v12.0.0-linux-x64/bin/node /usr/bin/node
-ln -s ~/node-v12.0.0-linux-x64/bin/npm /usr/bin/npm
-# 测试是否安装正常，显示 v12.0.0 则为正常
+ln -s ~/node-v12.16.1-linux-x64/bin/node /usr/bin/node
+ln -s ~/node-v12.16.1-linux-x64/bin/npm /usr/bin/npm
+# 测试是否安装正常，显示 v12.16.1 则为正常
 node -v
 # 克隆仓库(若没有 git，请安装它)
 git clone https://github.com/suwings/mcsmanager.git
