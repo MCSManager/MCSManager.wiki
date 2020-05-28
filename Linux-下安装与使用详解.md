@@ -59,14 +59,18 @@ npm start
 -----
 ```
 # 如何获取JDK安装包?
+
 进入JAVA官网,注册登录后下载
-https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html
+
+[点击进入JAVA官方下载地址](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html)
+
 选择你需要的版本 在这里我们选择 Linux x64 Compressed Archive ,请根据自己的架构选择版本
 本文档创建时的版本: jdk-8u251-linux-x64.tar.gz
 请下载后自行上传到 root 目录或者 用户目录
 请注意!!!请根据自己下载的版本修改下面相关命令中的版本
 比如 8u251 这一段 请修改为自己上传的版本的数字
 修改的内容包括 解压文件 设置环境变量  软链接程序到环境变量中 这几项
+
 # 切换到用户目录
 cd ~
 # 创建安装目录
