@@ -55,6 +55,37 @@ npm start
 ```
 
 
+安装JAVA环境
+-----
+```
+# 切换到用户目录
+cd ~
+# 创建安装目录
+mkdir /usr/local/java/
+# 解压当前目录下的JDK压缩文件
+tar -zxvf jdk-8u251-linux-x64.tar.gz -C /usr/local/java/
+# 设置环境变量(安装 VIM 输入 yum -y install vim)
+vim /etc/profile
+# 在末尾添加对应变量
+滚动光标到末尾 按下 键盘上的 INS 键,切换至插入模式
+输入这几串内容后 按下 Shift + ; 输入 wq 并回车保存
+
+export JAVA_HOME=/usr/local/java/jdk1.8.0_251
+export JRE_HOME=${JAVA_HOME}/jre
+export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
+export PATH=${JAVA_HOME}/bin:$PATH
+
+# 应用修改后的环境变量
+source /etc/profile
+# 链接程序到环境变量中
+ln -s /usr/local/java/jdk1.8.0_251/bin/java /usr/bin/java
+# 测试是否安装正常，显示 java version "1.8.0_251" 则为正常
+java -version
+
+
+```
+
+
 保持后台运行
 ------
 先`Ctrl+C`关闭面板，我们使用 screen 软件来让面板保持后台运行。
