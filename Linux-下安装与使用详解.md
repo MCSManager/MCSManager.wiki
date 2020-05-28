@@ -62,7 +62,7 @@ npm start
 
 进入JAVA官网,注册登录后下载
 
-[点击进入JAVA官方下载地址](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html)
+https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html
 
 选择你需要的版本 在这里我们选择 Linux x64 Compressed Archive ,请根据自己的架构选择版本
 本文档创建时的版本: jdk-8u251-linux-x64.tar.gz
