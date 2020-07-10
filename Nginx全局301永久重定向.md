@@ -25,8 +25,8 @@ server
     
     #SSL-START SSL相关配置，请勿删除或修改下一行带注释的404规则
     #error_page 404/404.html;
-    ssl_certificate    /www/server/panel/vhost/cert/router.szparty.top/fullchain.pem;
-    ssl_certificate_key    /www/server/panel/vhost/cert/router.szparty.top/privkey.pem;
+    ssl_certificate    /www/server/panel/vhost/cert/mcsm.suwings.top/fullchain.pem;
+    ssl_certificate_key    /www/server/panel/vhost/cert/mcsm.suwings.top/privkey.pem;
     ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
     ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:HIGH:!aNULL:!MD5:!RC4:!DHE;
     ssl_prefer_server_ciphers on;
@@ -46,16 +46,16 @@ server
 
     location ~ /purge(/.*) {
         proxy_cache_purge cache_one $host$1$is_args$args;
-        #access_log  /www/wwwlogs/router.szparty.top_purge_cache.log;
+        #access_log  /www/wwwlogs/mcsm.suwings.top_purge_cache.log;
     }
 	#引用反向代理规则，注释后配置的反向代理将无效
-	include /www/server/panel/vhost/nginx/proxy/router.szparty.top/*.conf;
+	include /www/server/panel/vhost/nginx/proxy/mcsm.suwings.top/*.conf;
 
 	include enable-php-00.conf;
     #PHP-INFO-END
     
     #REWRITE-START URL重写规则引用,修改后将导致面板设置的伪静态规则失效
-    include /www/server/panel/vhost/rewrite/router.szparty.top.conf;
+    include /www/server/panel/vhost/rewrite/mcsm.suwings.top.conf;
     #REWRITE-END
     
     #禁止访问的文件或目录
@@ -69,7 +69,7 @@ server
         allow all;
     }
     
-    access_log  /www/wwwlogs/router.szparty.top.log;
-    error_log  /www/wwwlogs/router.szparty.top.error.log;
+    access_log  /www/wwwlogs/mcsm.suwings.top.log;
+    error_log  /www/wwwlogs/mcsm.suwings.top.log;
 }
 ```
