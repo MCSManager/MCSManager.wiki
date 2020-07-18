@@ -41,7 +41,7 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 ## 查看所有服务器信息
 - 权限: 仅限管理用户
 - 方式：GET
-- 地址：http://127.0.0.1:23333/api/server_list/?apikey={用户API KEY}
+- 地址：http://127.0.0.1:23333/api/server_list/?apikey={KEY}
 - 例子:
 ```
 http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
@@ -98,7 +98,7 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ## 查看所有用户信息
 - 权限: 仅限管理用户
 - 方式：GET
-- 地址：http://127.0.0.1:23333/api/user_list/?apikey={用户API_KEY}
+- 地址：http://127.0.0.1:23333/api/user_list/?apikey={KEY}
 - 例子:
 ```
 http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
