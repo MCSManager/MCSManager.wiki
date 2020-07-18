@@ -11,10 +11,35 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 **务必将  `API Key` 妥善保管， `API Key` 将于账号密码同等重要，切勿泄露。**
 
 
-# 仅管理账号可用 API
+# 响应体格式
+
+所有请求都拥有大致相同的响应格式，除个别例外，绝大部分响应都有特定格式。
+
+```javascript
+// 一切正常
+{"status":200}
+
+// 一切正常，并返回相关数据
+{"status":200,"data":"....数据...."}
+
+// 执行失败，无错误信息
+{"status":500,"error":"null"}
+
+// 执行错误，并返回错误信息
+{"status":500,"error":"....错误信息...."}
+
+// 权限不足
+{"status":403,"error":"权限不足 | Forbidden"}
+
+// 请求过于频繁
+{"status":503,"error":"请求频繁，拒绝服务 | Service Unavailable"}
+
+
+// status 码是根据 HTTP 协议状态码所写，目前响应码仅有这些。
+```
 
 ## 查看所有服务器信息
-
+- 权限: 仅限管理用户
 - 方式：GET
 - 地址：http://127.0.0.1:23333/api/server_list/?apikey={用户API KEY}
 - 例子:
@@ -71,7 +96,7 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 
 ## 查看所有用户信息
-
+- 权限: 仅限管理用户
 - 方式：GET
 - 地址：http://127.0.0.1:23333/api/user_list/?apikey={用户API_KEY}
 - 例子:
@@ -105,7 +130,7 @@ http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 
 
 ## 创建用户
-
+- 权限: 仅限管理用户
 - 方式：POST
 - 地址：http://127.0.0.1:23333/api/create_user/?apikey={KEY}
 - 参数:
@@ -120,7 +145,7 @@ serverlist=FristMinecraftServer Group_MainServer Group_MiniGameServer // 空格�
 ```
 
 ##  创建服务器
-
+- 权限: 仅限管理用户
 - 方式：POST
 - 地址：http://127.0.0.1:23333/api/create_server/?apikey={KEY}
 - 参数:
@@ -142,6 +167,7 @@ highCommande=cmd.exe //选填
 ```
 
 ##  删除用户
+- 权限: 仅限管理用户
 - 方式: GET
 - 地址: http://127.0.0.1:23333/api/delete_user/{用户名}?apikey={KEY}
 - 列子:
@@ -149,7 +175,7 @@ highCommande=cmd.exe //选填
 http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eaee4604cd
 ```
 
-##  删除服务器
+##  删除服务器（管理用户）
 - 方式: GET
 - 地址: http://127.0.0.1:23333/api/delete_server/{服务器名}?apikey={KEY}
 - 列子:
@@ -157,6 +183,65 @@ http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eae
 http://127.0.0.1:23333/api/delete_server/TestServer001?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 
+
+##  开启服务器
+- 权限: 所有用户
+- 限制: 10 秒内只能请求一次
+- 方式: GET
+- 地址: http://127.0.0.1:23333/api/start_server/{服务器名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/start_server/FristMinecraftzServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
+```
+- 响应:
+```
+{"status":200}
+```
+
+##  关闭服务器
+- 权限: 所有用户
+- 限制: 1 秒内只能请求一次
+- 方式: GET
+- 地址: http://127.0.0.1:23333/api/stop_server/{服务器名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/start_server/TestServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
+```
+- 响应:
+```
+{"status":200}
+```
+
+
+##  重启服务器
+- 权限: 所有用户
+- 限制: 60秒内只能请求一次
+- 方式: GET
+- 地址: http://127.0.0.1:23333/api/restart_server/{服务器名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/restart_server/TestServer?apikey=bc77fd5e8b604303878f2a219498bb25
+```
+- 响应:
+```
+{"status":200}
+```
+
+##  执行命令
+- 权限: 所有用户
+- 限制: 1 秒内只能请求一次
+- 方式: POST
+- 地址: http://127.0.0.1:23333/api/execute/?apikey={KEY}
+- 参数:
+```
+name=FristMinecraftServer     // 服务器名字
+command=list                  // 执行命令
+```
+- 响应:
+```
+// 暂时不支持返回命令执行结果
+{"status":200}
+```
 
 
 
