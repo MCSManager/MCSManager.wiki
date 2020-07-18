@@ -88,7 +88,7 @@ http://127.0.0.1:23333/api/start_server/FristMinecraftzServer?apikey=5e72ce7f3f7
 - 地址: http://127.0.0.1:23333/api/stop_server/{服务器名}?apikey={KEY}
 - 列子:
 ```
-http://127.0.0.1:23333/api/start_server/TestServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
+http://127.0.0.1:23333/api/stop_server/TestServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 - 响应:
 ```josn
@@ -147,33 +147,33 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
             "serverName": "FristMinecraftServer",
             "data": {
                 "__filename__": "./server/FristMinecraftServer.json",
-                "name": "FristMinecraftServer",
+                "name": "FristMinecraftServer",     // 服务器名
                 "createDate": "2019-9-12 9:36:55 PM",
                 "lastDate": "2020-7-14 7:44:26 PM",
-                "timeLimitDate": "",
-                "ie": "GBK",
-                "oe": "GBK",
-                "autoRestart": false,
-                "schedule": [],
-                "dockerConfig": {
+                "timeLimitDate": "",  // 到期时间
+                "ie": "GBK",          // 输入编码
+                "oe": "GBK",          // 输出编码
+                "autoRestart": false, // 是否自动重启
+                "schedule": [],       // 计划任务
+                "dockerConfig": {     // Docker 配置
                     "dockerCommand": "docker run -i ${xmx} -v ${serverpath}:/mcsd/ ${ports} ${imagename} ${commande}",
                     "dockerImageName": "mcsd",
                     "dockerXmx": "",
                     "dockerPorts": "",
                     "isDocker": false
                 },
-                "mcpingConfig": {
+                "mcpingConfig": {  // 玩家人数监听协议配置
                     "mcpingName": "Minecraft Server2",
                     "mcpingHost": "localhost",
                     "mcpingPort": "",
                     "mcpingMotd": ""
                 },
-                "addCmd": [
+                "addCmd": [        // 附加参数
                     ""
                 ],
-                "java": "java",
+                "java": "java",    // Java
                 "jarName": "spigot-1.9-R0.1-SNAPSHOT-latest.jar",
-                "Xmx": "",
+                "Xmx": "",         
                 "Xms": "",
                 "cwd": "./server/server_core/NewServer_5414000/",
                 "highCommande": "",
