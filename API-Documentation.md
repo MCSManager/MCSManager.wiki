@@ -46,6 +46,89 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 
 <br />
 
+## 获取指定服务器部分信息
+- 权限: 无需登陆，完全公开
+- 方式: `GET`
+- 地址: http://127.0.0.1:23333/api/status/{服务器名字}
+- 列子:
+```
+http://127.0.0.1:23333/api/status/FristMinecraftServer
+```
+- 响应:
+```josn
+// 未启动
+{"id":"FristMinecraftServer","lastDate":"2020-7-18 12:05:01 PM","status":false}
+// 启动中
+{"id":"FristMinecraftServer","lastDate":"2020-7-18 12:19:09 PM","status":true}
+// 启动后
+{"id":"FristMinecraftServer","serverName":"MinecraftServer","status":true,"current_players":"0","max_players":"20","motd":"A Minecraft Server","version":"1.9"}
+```
+
+<br />
+
+##  开启服务器
+- 权限: 所有用户
+- 限制: 10 秒内只能请求一次
+- 方式: `GET`
+- 地址: http://127.0.0.1:23333/api/start_server/{服务器名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/start_server/FristMinecraftzServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
+```
+- 响应:
+```josn
+{"status":200}
+```
+<br />
+
+##  关闭服务器
+- 权限: 所有用户
+- 限制: 1 秒内只能请求一次
+- 方式: `GET`
+- 地址: http://127.0.0.1:23333/api/stop_server/{服务器名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/start_server/TestServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
+```
+- 响应:
+```josn
+{"status":200}
+```
+<br />
+
+##  重启服务器
+- 权限: 所有用户
+- 限制: 60秒内只能请求一次
+- 方式: `GET`
+- 地址: http://127.0.0.1:23333/api/restart_server/{服务器名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/restart_server/TestServer?apikey=bc77fd5e8b604303878f2a219498bb25
+```
+- 响应:
+```json
+{"status":200}
+```
+<br />
+
+##  向某服务器发送命令
+- 权限: 所有用户
+- 限制: 1 秒内只能请求一次
+- 方式: `POST`
+- 地址: http://127.0.0.1:23333/api/execute/?apikey={KEY}
+- 参数:
+```ini
+name=FristMinecraftServer     // 服务器名字
+command=list                  // 需要执行的命令
+```
+- 响应:
+```
+// 暂时不支持返回命令执行结果
+{"status":200}
+```
+
+<br />
+
 ## 查看所有服务器信息
 
 - 权限: 仅限管理用户
@@ -206,88 +289,6 @@ http://127.0.0.1:23333/api/delete_server/TestServer001?apikey=5e72ce7f3f7240a895
 ```
 - 响应
 ```json
-{"status":200}
-```
-<br />
-
-## 获取指定服务器部分信息
-- 权限: 无需登陆，完全公开
-- 方式: `GET`
-- 地址: http://127.0.0.1:23333/api/status/{服务器名字}
-- 列子:
-```
-http://127.0.0.1:23333/api/status/FristMinecraftServer
-```
-- 响应:
-```josn
-// 未启动
-{"id":"FristMinecraftServer","lastDate":"2020-7-18 12:05:01 PM","status":false}
-// 启动中
-{"id":"FristMinecraftServer","lastDate":"2020-7-18 12:19:09 PM","status":true}
-// 启动后
-{"id":"FristMinecraftServer","serverName":"MinecraftServer","status":true,"current_players":"0","max_players":"20","motd":"A Minecraft Server","version":"1.9"}
-```
-
-<br />
-
-##  开启服务器
-- 权限: 所有用户
-- 限制: 10 秒内只能请求一次
-- 方式: `GET`
-- 地址: http://127.0.0.1:23333/api/start_server/{服务器名}?apikey={KEY}
-- 列子:
-```
-http://127.0.0.1:23333/api/start_server/FristMinecraftzServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
-```
-- 响应:
-```josn
-{"status":200}
-```
-<br />
-
-##  关闭服务器
-- 权限: 所有用户
-- 限制: 1 秒内只能请求一次
-- 方式: `GET`
-- 地址: http://127.0.0.1:23333/api/stop_server/{服务器名}?apikey={KEY}
-- 列子:
-```
-http://127.0.0.1:23333/api/start_server/TestServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
-```
-- 响应:
-```josn
-{"status":200}
-```
-<br />
-
-##  重启服务器
-- 权限: 所有用户
-- 限制: 60秒内只能请求一次
-- 方式: `GET`
-- 地址: http://127.0.0.1:23333/api/restart_server/{服务器名}?apikey={KEY}
-- 列子:
-```
-http://127.0.0.1:23333/api/restart_server/TestServer?apikey=bc77fd5e8b604303878f2a219498bb25
-```
-- 响应:
-```json
-{"status":200}
-```
-<br />
-
-##  向某服务器发送命令
-- 权限: 所有用户
-- 限制: 1 秒内只能请求一次
-- 方式: `POST`
-- 地址: http://127.0.0.1:23333/api/execute/?apikey={KEY}
-- 参数:
-```ini
-name=FristMinecraftServer     // 服务器名字
-command=list                  // 需要执行的命令
-```
-- 响应:
-```
-// 暂时不支持返回命令执行结果
 {"status":200}
 ```
 <br />
