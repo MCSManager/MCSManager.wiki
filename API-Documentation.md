@@ -10,6 +10,7 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 
 **务必将  `API Key` 妥善保管， `API Key` 将于账号密码同等重要，切勿泄露。**
 
+<br />
 
 # 响应体格式
 
@@ -38,7 +39,15 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 // status 码是根据 HTTP 协议状态码所写，目前响应码仅有这些。
 ```
 
+所有接口请求以 `http://127.0.0.1:23333/` 为基本举例地址，所有 API 均已经过 `Postman` 集成测试。
+
+所有 `POST` 请求建议采用 `application/x-www-form-urlencoded` 编码格式。
+
+
+<br />
+
 ## 查看所有服务器信息
+
 - 权限: 仅限管理用户
 - 方式：`GET`
 - 地址：http://127.0.0.1:23333/api/server_list/?apikey={KEY}
@@ -95,6 +104,8 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 }
 ```
 
+<br />
+
 ## 查看所有用户信息
 - 权限: 仅限管理用户
 - 方式：`GET`
@@ -127,7 +138,7 @@ http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
     ]
 }
 ```
-
+<br />
 
 ## 创建用户
 - 权限: 仅限管理用户
@@ -143,6 +154,7 @@ serverlist=服务器A 服务器B  //必填，拥有的服务器，按空格分�
 ```json
 {"status":200}
 ```
+<br />
 
 ##  创建服务器
 - 权限: 仅限管理用户
@@ -168,6 +180,7 @@ addCmd=-server -xxx -aaa   //选填，附加参数，以空格为分界线。
 ```json
 {"status":200}
 ```
+<br />
 
 ##  删除用户
 - 权限: 仅限管理用户
@@ -177,6 +190,11 @@ addCmd=-server -xxx -aaa   //选填，附加参数，以空格为分界线。
 ```
 http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eaee4604cd
 ```
+- 响应
+```json
+{"status":200}
+```
+<br />
 
 ##  删除服务器
 - 权限: 仅限管理用户
@@ -186,6 +204,11 @@ http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eae
 ```
 http://127.0.0.1:23333/api/delete_server/TestServer001?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
+- 响应
+```json
+{"status":200}
+```
+<br />
 
 ## 获取指定服务器部分信息
 - 权限: 无需登陆，完全公开
@@ -205,6 +228,8 @@ http://127.0.0.1:23333/api/status/FristMinecraftServer
 {"id":"FristMinecraftServer","serverName":"MinecraftServer","status":true,"current_players":"0","max_players":"20","motd":"A Minecraft Server","version":"1.9"}
 ```
 
+<br />
+
 ##  开启服务器
 - 权限: 所有用户
 - 限制: 10 秒内只能请求一次
@@ -218,6 +243,7 @@ http://127.0.0.1:23333/api/start_server/FristMinecraftzServer?apikey=5e72ce7f3f7
 ```josn
 {"status":200}
 ```
+<br />
 
 ##  关闭服务器
 - 权限: 所有用户
@@ -232,7 +258,7 @@ http://127.0.0.1:23333/api/start_server/TestServer?apikey=5e72ce7f3f7240a895d973
 ```josn
 {"status":200}
 ```
-
+<br />
 
 ##  重启服务器
 - 权限: 所有用户
@@ -247,6 +273,7 @@ http://127.0.0.1:23333/api/restart_server/TestServer?apikey=bc77fd5e8b604303878f
 ```json
 {"status":200}
 ```
+<br />
 
 ##  向某服务器发送命令
 - 权限: 所有用户
@@ -263,7 +290,7 @@ command=list                  // 需要执行的命令
 // 暂时不支持返回命令执行结果
 {"status":200}
 ```
-
+<br />
 
 
 ## 感谢阅读，祝你使用愉快，如有更多想法，可以发起 `issue` 。
