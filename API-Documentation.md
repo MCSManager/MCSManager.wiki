@@ -55,7 +55,7 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 http://127.0.0.1:23333/api/status/FristMinecraftServer
 ```
 - 响应:
-```josn
+```javascript
 // 未启动
 {"id":"FristMinecraftServer","lastDate":"2020-7-18 12:05:01 PM","status":false}
 // 启动中
