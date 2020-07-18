@@ -175,7 +175,8 @@ highCommande=cmd.exe //选填
 http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eaee4604cd
 ```
 
-##  删除服务器（管理用户）
+##  删除服务器
+- 权限: 仅限管理用户
 - 方式: GET
 - 地址: http://127.0.0.1:23333/api/delete_server/{服务器名}?apikey={KEY}
 - 列子:
@@ -183,6 +184,23 @@ http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eae
 http://127.0.0.1:23333/api/delete_server/TestServer001?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 
+## 获取指定服务器部分信息
+- 权限: 无需登陆，完全公开
+- 方式: GET
+- 地址: http://127.0.0.1:23333/api/status/{服务器名字}
+- 列子:
+```
+http://127.0.0.1:23333/api/status/FristMinecraftServer
+```
+- 响应:
+```
+// 未启动
+{"id":"FristMinecraftServer","lastDate":"2020-7-18 12:05:01 PM","status":false}
+// 启动中
+{"id":"FristMinecraftServer","lastDate":"2020-7-18 12:19:09 PM","status":true}
+// 启动后
+{"id":"FristMinecraftServer","serverName":"MinecraftServer","status":true,"current_players":"0","max_players":"20","motd":"A Minecraft Server","version":"1.9"}
+```
 
 ##  开启服务器
 - 权限: 所有用户
