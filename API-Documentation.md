@@ -40,7 +40,7 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 
 ## 查看所有服务器信息
 - 权限: 仅限管理用户
-- 方式：GET
+- 方式：`GET`
 - 地址：http://127.0.0.1:23333/api/server_list/?apikey={KEY}
 - 例子:
 ```
@@ -97,7 +97,7 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 
 ## 查看所有用户信息
 - 权限: 仅限管理用户
-- 方式：GET
+- 方式：`GET`
 - 地址：http://127.0.0.1:23333/api/user_list/?apikey={KEY}
 - 例子:
 ```
@@ -131,13 +131,13 @@ http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 
 ## 创建用户
 - 权限: 仅限管理用户
-- 方式：POST
+- 方式：`POST`
 - 地址：http://127.0.0.1:23333/api/create_user/?apikey={KEY}
 - 参数:
-```
-username=TestUser
-password=123456
-serverlist=FristMinecraftServer Group_MainServer Group_MiniGameServer // 空格分隔
+```ini
+username=TestUser          //必填，用户名字（6~18,A-Za-z_#）
+password=123456            //必填，用户密码（6~18）
+serverlist=服务器A 服务器B  //必填，拥有的服务器，按空格分隔。
 ```
 - 响应
 ```json
@@ -146,20 +146,23 @@ serverlist=FristMinecraftServer Group_MainServer Group_MiniGameServer // 空格�
 
 ##  创建服务器
 - 权限: 仅限管理用户
-- 方式：POST
+- 方式：`POST`
 - 地址：http://127.0.0.1:23333/api/create_server/?apikey={KEY}
 - 参数:
-```
-serverName=TestServer001 //必填
-java=java //选填
-jarName=Server.jar //选填
-Xmx=2048 //选填
-Xms=1024 //选填
-ie=utf-8 //选填
-oe=utf-8 //选填
-timeLimitDate=2020/8/1
-cwd=<默认标准位置>  //可以写成绝对或相对路径
-highCommande=cmd.exe //选填
+```ini
+serverName=TestServer001   //必填，服务器名字，必须唯一。
+java=java                  //选填，Java 环境路径，不填则自动分配。
+jarName=Server.jar         //选填，Jar 核心文件名。
+Xmx=2048                   //选填，最大内存。
+Xms=1024                   //选填，最小内存。
+ie=utf-8                   //选填，输入编码。
+oe=utf-8                   //选填，输出编码。
+timeLimitDate=2020/8/1     //选填，到期时间。
+cwd=C:/xx/x/               //选填，服务器目录，可以写成绝对或相对路径，不填则自动分配。
+highCommande=cmd.exe       //选填，自定义启动命令，填写后将只执行此命令。
+addCmd=-server -xxx -aaa   //选填，附加参数，以空格为分界线。
+
+// 暂时不支持 Docker 配置和更多设置。
 ```
 - 响应
 ```json
@@ -168,7 +171,7 @@ highCommande=cmd.exe //选填
 
 ##  删除用户
 - 权限: 仅限管理用户
-- 方式: GET
+- 方式: `GET`
 - 地址: http://127.0.0.1:23333/api/delete_user/{用户名}?apikey={KEY}
 - 列子:
 ```
@@ -177,7 +180,7 @@ http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eae
 
 ##  删除服务器
 - 权限: 仅限管理用户
-- 方式: GET
+- 方式: `GET`
 - 地址: http://127.0.0.1:23333/api/delete_server/{服务器名}?apikey={KEY}
 - 列子:
 ```
@@ -186,14 +189,14 @@ http://127.0.0.1:23333/api/delete_server/TestServer001?apikey=5e72ce7f3f7240a895
 
 ## 获取指定服务器部分信息
 - 权限: 无需登陆，完全公开
-- 方式: GET
+- 方式: `GET`
 - 地址: http://127.0.0.1:23333/api/status/{服务器名字}
 - 列子:
 ```
 http://127.0.0.1:23333/api/status/FristMinecraftServer
 ```
 - 响应:
-```
+```josn
 // 未启动
 {"id":"FristMinecraftServer","lastDate":"2020-7-18 12:05:01 PM","status":false}
 // 启动中
@@ -205,28 +208,28 @@ http://127.0.0.1:23333/api/status/FristMinecraftServer
 ##  开启服务器
 - 权限: 所有用户
 - 限制: 10 秒内只能请求一次
-- 方式: GET
+- 方式: `GET`
 - 地址: http://127.0.0.1:23333/api/start_server/{服务器名}?apikey={KEY}
 - 列子:
 ```
 http://127.0.0.1:23333/api/start_server/FristMinecraftzServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 - 响应:
-```
+```josn
 {"status":200}
 ```
 
 ##  关闭服务器
 - 权限: 所有用户
 - 限制: 1 秒内只能请求一次
-- 方式: GET
+- 方式: `GET`
 - 地址: http://127.0.0.1:23333/api/stop_server/{服务器名}?apikey={KEY}
 - 列子:
 ```
 http://127.0.0.1:23333/api/start_server/TestServer?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 - 响应:
-```
+```josn
 {"status":200}
 ```
 
@@ -234,26 +237,26 @@ http://127.0.0.1:23333/api/start_server/TestServer?apikey=5e72ce7f3f7240a895d973
 ##  重启服务器
 - 权限: 所有用户
 - 限制: 60秒内只能请求一次
-- 方式: GET
+- 方式: `GET`
 - 地址: http://127.0.0.1:23333/api/restart_server/{服务器名}?apikey={KEY}
 - 列子:
 ```
 http://127.0.0.1:23333/api/restart_server/TestServer?apikey=bc77fd5e8b604303878f2a219498bb25
 ```
 - 响应:
-```
+```json
 {"status":200}
 ```
 
-##  执行命令
+##  向某服务器发送命令
 - 权限: 所有用户
 - 限制: 1 秒内只能请求一次
-- 方式: POST
+- 方式: `POST`
 - 地址: http://127.0.0.1:23333/api/execute/?apikey={KEY}
 - 参数:
-```
+```ini
 name=FristMinecraftServer     // 服务器名字
-command=list                  // 执行命令
+command=list                  // 需要执行的命令
 ```
 - 响应:
 ```
@@ -263,6 +266,6 @@ command=list                  // 执行命令
 
 
 
-**排版与内容正在完善中...**
+## 感谢阅读，祝你使用愉快，如有更多想法，可以发起 `issue` 。
 
 
