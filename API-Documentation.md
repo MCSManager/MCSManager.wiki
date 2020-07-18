@@ -1,7 +1,6 @@
-### 前言
-控制面板拥有基于 http 协议的 API ，可以帮助开发人员完成很多事情，比如QQ机器人，脚本，只要能发送和接收http请求的任何方式，均可调用这些 API。
+#  前言
 
-### 权限管理
+控制面板拥有基于 http 协议的 API ，可以帮助开发人员完成很多事情，比如QQ机器人，脚本，只要能发送和接收http请求的任何方式，均可调用这些 API。
 
 API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应账号的全部权限，`API Key` 可以在用户管理界面看见。
 
@@ -12,9 +11,9 @@ API 使用 `API Key` 来进行访问，拥有 `API Key` 后将视为拥有相应
 **务必将  `API Key` 妥善保管， `API Key` 将于账号密码同等重要，切勿泄露。**
 
 
-### 仅管理账号可用 API
+# 仅管理账号可用 API
 
-**查看所有服务器信息**
+## 查看所有服务器信息
 
 - 方式：GET
 - 地址：http://127.0.0.1:23333/api/server_list/?apikey={用户API KEY}
@@ -71,7 +70,7 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 }
 ```
 
-**查看所有用户信息**
+## 查看所有用户信息
 
 - 方式：GET
 - 地址：http://127.0.0.1:23333/api/user_list/?apikey={用户API_KEY}
@@ -105,15 +104,12 @@ http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 
 
-**创建用户**
+## 创建用户
 
 - 方式：POST
 - 地址：http://127.0.0.1:23333/api/create_user/?apikey={KEY}
-- 例子:
+- 参数:
 ```
-请求地址:
-http://127.0.0.1:23333/api/create_user/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
-POST 数据:
 username=TestUser
 password=123456
 serverlist=FristMinecraftServer Group_MainServer Group_MiniGameServer // 空格分隔
@@ -123,20 +119,47 @@ serverlist=FristMinecraftServer Group_MainServer Group_MiniGameServer // 空格�
 {"status":200}
 ```
 
-**创建服务器**
+##  创建服务器
 
 - 方式：POST
 - 地址：http://127.0.0.1:23333/api/create_server/?apikey={KEY}
-- 例子:
+- 参数:
 ```
-请求地址:
-http://127.0.0.1:23333/api/create_server/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
-POST 数据:
+serverName=TestServer001 //必填
+java=java //选填
+jarName=Server.jar //选填
+Xmx=2048 //选填
+Xms=1024 //选填
+ie=utf-8 //选填
+oe=utf-8 //选填
+timeLimitDate=2020/8/1
+cwd=<默认标准位置>  //可以写成绝对或相对路径
+highCommande=cmd.exe //选填
 ```
 - 响应
 ```json
 {"status":200}
 ```
+
+##  删除用户
+- 方式: GET
+- 地址: http://127.0.0.1:23333/api/delete_user/{用户名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/delete_user/TestUser?apikey=7c5b8edf73b440a5823886eaee4604cd
+```
+
+##  删除服务器
+- 方式: GET
+- 地址: http://127.0.0.1:23333/api/delete_server/{服务器名}?apikey={KEY}
+- 列子:
+```
+http://127.0.0.1:23333/api/delete_server/TestServer001?apikey=5e72ce7f3f7240a895d973a4ff5246f1
+```
+
+
+
+
 
 正在编写...
 
