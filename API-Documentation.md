@@ -139,7 +139,7 @@ command=list                  // 需要执行的命令
 http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 - 返回:
-```json
+```javascript
 {
     "status": 200,
     "data": [
