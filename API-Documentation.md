@@ -142,45 +142,45 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```javascript
 {
     "status": 200,
-    "data": [
+    "data": [ // 服务器列表
         {
             "serverName": "FristMinecraftServer",
             "data": {
                 "__filename__": "./server/FristMinecraftServer.json",
-                "name": "FristMinecraftServer",     // 服务器名
-                "createDate": "2019-9-12 9:36:55 PM",
-                "lastDate": "2020-7-14 7:44:26 PM",
-                "timeLimitDate": "",  // 到期时间
-                "ie": "GBK",          // 输入编码
-                "oe": "GBK",          // 输出编码
-                "autoRestart": false, // 是否自动重启
-                "schedule": [],       // 计划任务
-                "dockerConfig": {     // Docker 配置
+                "name": "FristMinecraftServer",      // 服务器名
+                "createDate": "2019-9-12 9:36:55 PM",// 创建时间
+                "lastDate": "2020-7-14 7:44:26 PM",  // 最后启动时间
+                "timeLimitDate": "",                 // 到期时间
+                "ie": "GBK",                         // 输入编码
+                "oe": "GBK",                         // 输出编码
+                "autoRestart": false,                // 是否自动重启
+                "schedule": [],                      // 计划任务
+                "dockerConfig": {                    // Docker 配置
                     "dockerCommand": "docker run -i ${xmx} -v ${serverpath}:/mcsd/ ${ports} ${imagename} ${commande}",
-                    "dockerImageName": "mcsd",
-                    "dockerXmx": "",
-                    "dockerPorts": "",
-                    "isDocker": false
+                    "dockerImageName": "mcsd",       // 镜像名
+                    "dockerXmx": "",                 // 容器最大内存限制
+                    "dockerPorts": "",               // 容器开放的端口
+                    "isDocker": false                // 是否使用 Docker
                 },
-                "mcpingConfig": {  // 玩家人数监听协议配置
+                "mcpingConfig": {                    // 玩家人数监听协议配置
                     "mcpingName": "Minecraft Server2",
                     "mcpingHost": "localhost",
                     "mcpingPort": "",
                     "mcpingMotd": ""
                 },
-                "addCmd": [        // 附加参数
+                "addCmd": [                          // 附加参数
                     ""
                 ],
-                "java": "java",    // Java
-                "jarName": "spigot-1.9-R0.1-SNAPSHOT-latest.jar",
-                "Xmx": "",         
-                "Xms": "",
-                "cwd": "./server/server_core/NewServer_5414000/",
-                "highCommande": "",
-                "run": false,
-                "serverName": "FristMinecraftServer",
-                "currnetPlayers": "--",
-                "maxPlayers": "--"
+                "java": "java",                                   // Java 环境变量，或 java.exe 的绝对路径
+                "jarName": "spigot-1.9-R0.1-SNAPSHOT-latest.jar", // 服务端文件名
+                "Xmx": "",                                        // 最大内存
+                "Xms": "",                                        // 最小内存
+                "cwd": "./server/server_core/NewServer_5414000/", // 工作目录与文件存放目录
+                "highCommande": "",                               // 自定义启动参数
+                "run": false,                                     // 是否正在运行
+                "serverName": "NewServer_5414000",                // 服务器名字
+                "currnetPlayers": "--",                           // 当前玩家数量
+                "maxPlayers": "--"                                // 最大玩家数量
             }
         }
     ]
@@ -229,8 +229,8 @@ http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 - 地址：http://127.0.0.1:23333/api/create_user/?apikey={KEY}
 - 参数:
 ```ini
-username=TestUser          //必填，用户名字（6~18,A-Za-z_#）
-password=123456            //必填，用户密码（6~18）
+username=TestUser          //必填，用户名字（6~18 位,A-Za-z_#）
+password=123456            //必填，用户密码（6~18 位）
 serverlist=服务器A 服务器B  //必填，拥有的服务器，按空格分隔。
 ```
 - 响应
