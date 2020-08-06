@@ -56,11 +56,11 @@ http://127.0.0.1:23333/api/status/FristMinecraftServer
 ```
 - 响应:
 ```javascript
-// 未启动
+// 未运行，服务器关闭状态
 {"id":"FristMinecraftServer","lastDate":"2020-7-18 12:05:01 PM","status":false}
-// 启动成功，但未获取到服务器游戏信息
+// 正在运行，但未获取到服务器游戏信息
 {"id":"FristMinecraftServer","lastDate":"2020-7-18 12:19:09 PM","status":true}
-// 启动成功，并且已获取服务器游戏信息
+// 正在运行，已获取服务器游戏信息
 {"id":"FristMinecraftServer","serverName":"MinecraftServer","status":true,"current_players":"0","max_players":"20","motd":"A Minecraft Server","version":"1.9"}
 ```
 
