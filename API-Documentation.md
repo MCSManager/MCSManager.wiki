@@ -179,7 +179,7 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
                 "highCommande": "",                               // 自定义启动参数
                 "run": false,                                     // 是否正在运行
                 "serverName": "NewServer_5414000",                // 服务器名字
-                "currnetPlayers": "--",                           // 当前玩家数量
+                "currentPlayers": "--",                           // 当前玩家数量
                 "maxPlayers": "--"                                // 最大玩家数量
             }
         }
