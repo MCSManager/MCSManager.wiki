@@ -8,7 +8,7 @@
 **前提条件：** MCSManager 已经安装完毕并能够启动，且 MCSManager 安装在 `/opt/MCSManager` 目录中。
 
 
-- **创建文件 `/usr/lib/systemd/system/mcsm.service` 内容如下：**
+- **创建文件 `/lib/systemd/system/mcsm.service` 内容如下：**
 
 ```
 [Unit]
