@@ -1,47 +1,17 @@
-安装面板并运行(方法一)
+安装面板并运行
 -----
-> 如果前面做过请直接跳过这里，否则会有问题。
 
-```bash
-# 安装 Node 版本控制工具(若没有 wget，请安装它)
-wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh | bash
-
-# 请关闭终端重新打开或重新连接终端 再依次执行以下命令（重要！）
-
-# 重新打开后再继续执行：
-nvm install 12.16.1
-#使用这个版本
-nvm use 12.16.1
-# 测试是否安装正常，显示 v12.16.1 则为正常
-node -v
-# 克隆仓库(若没有 git，请安装它)
-git clone https://github.com/suwings/mcsmanager.git
-# 进入目录
-cd mcsmanager/
-# 安装依赖库
-npm install
-# 启动面板
-npm start 
-# 或 node app.js
-```
-
-注意，请不要选择 12.0.0 版本，此版本有问题，详情: https://github.com/nodejs/node/issues/27379
-
-安装面板并运行(方法二)
------
-```
-# 切换到用户目录
-cd ~
-# 下载淘宝镜像源的node运行环境
+```bash 
+# 切换到安装目录，没有此目录请执行 mkdir /opt/
+cd /opt/
+# 下载运行环境
 wget https://npm.taobao.org/mirrors/node/v12.16.1/node-v12.16.1-linux-x64.tar.gz
-# 解压
+# 解压文件
 tar -zxvf node-v12.16.1-linux-x64.tar.gz
 # 链接程序到环境变量中
-ln -s ~/node-v12.16.1-linux-x64/bin/node /usr/bin/node
-ln -s ~/node-v12.16.1-linux-x64/bin/npm /usr/bin/npm
-# 测试是否安装正常，显示 v12.16.1 则为正常
-node -v
-# 克隆仓库(若没有 git，请安装它)
+ln -s /opt/node-v12.16.1-linux-x64/bin/node /usr/bin/node
+ln -s /opt/node-v12.16.1-linux-x64/bin/npm /usr/bin/npm
+# 克隆仓库(若没有 git，请安装它，如 apt install -y git)
 git clone https://github.com/suwings/mcsmanager.git
 # 进入目录
 cd mcsmanager/
@@ -49,9 +19,7 @@ cd mcsmanager/
 npm install
 # 启动面板
 npm start 
-# 或 node app.js
-
-
+# 关闭面板使用 Ctrl+C 快捷键即可
 ```
 
 
@@ -99,7 +67,7 @@ java -version
 ```
 
 
-保持后台运行
+使用 Screen 保持后台运行（方案一）
 ------
 先`Ctrl+C`关闭面板，我们使用 screen 软件来让面板保持后台运行。
 
@@ -118,6 +86,13 @@ npm start
 ```bash
 screen -r mcsm
 ```
+
+
+注册系统服务（方案二）
+------
+如果您认为使用 Screen 管理不妥，可以采用 Systemctl 来进行管理，让MCSM注册成系统服务即可。
+
+详情：[https://github.com/Suwings/MCSManager/wiki/%E4%BD%BF%E7%94%A8-systemctl-%E7%AE%A1%E7%90%86%E9%9D%A2%E6%9D%BF](https://github.com/Suwings/MCSManager/wiki/%E4%BD%BF%E7%94%A8-systemctl-%E7%AE%A1%E7%90%86%E9%9D%A2%E6%9D%BF)
 
 
 端口开放
