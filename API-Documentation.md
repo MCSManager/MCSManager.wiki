@@ -265,6 +265,102 @@ addCmd=-server -xxx -aaa   //选填，附加参数，以空格为分界线。
 ```
 <br />
 
+
+##  创建服务器（高级，8.6.15 以上）
+- 权限: 仅限管理用户
+- 方式：`POST`
+- 地址：/api/advanced_create_server/?apikey={KEY}
+- 参数:
+```ini
+serverName=服务器名字
+config=JSON格式数据
+```
+
+- 其中 `config` 参数如下格式（不可少任何参数）:
+
+```javascript
+// 这是举例 JSON。
+// 实际请求传输时，可以采用压缩格式，即没有换行，没有空格的格式。
+{
+    "addCmd": [             // 附加参数列表
+        "-server",
+    ],
+    "java": "java",         // Java 环境变量或者写绝对路径
+    "jarName": "jarName",   // Jar 文件名
+    "Xmx": "",              // 最大内存
+    "Xms": "",              // 最小内存
+    "timeLimitDate": "2099/1/1", // 到期时间，默认不限制
+    "cwd": "",                   // 工作目录，默认自动分配
+    "highCommande": "cmd.exe",   // 自定义脚本，填写后 java 相关设置将失效
+    "stopCommand": "stop",       // 关服命令 ^C 为 Ctrl+C
+    "dockerConfig": {            // Docker 配置参数
+        "dockerCommand": "",     // 为空即可   
+        "dockerImageName": "mcsd",      // 容器启动时所用镜像名
+        "dockerXmx": "2G",              // 容器最大内存限制
+        "dockerPorts": "25565:25565",   // 端口开放
+        "isDocker": false               // 是否启用容器 
+    },
+    "mcpingConfig": {           
+        "mcpingName": "",       // API 查询时显示的名字
+        "mcpingHost": "",       // 目标地址，为空则自动获取
+        "mcpingPort": "",       // 目标端口，为空则自动获取
+        "mcpingMotd": ""        // API 查询时显示的 motd
+    }
+}
+```
+- 响应
+```json
+// 响应200代码创建成功，其他状态码则代表失败！
+{"status":200}
+```
+
+<br />
+
+##  修改服务器（高级，8.6.15 以上）
+- 权限: 仅限管理用户
+- 方式：`POST`
+- 地址：/api/advanced_configure_server/?apikey={KEY}
+- 参数:
+```ini
+serverName=服务器名字
+config=JSON格式数据
+```
+
+- 其中 `config` 参数与 `创建服务器（高级）`一模一样，但是所有参数都是可以选填:
+- 列如我只想修改部分配置，则只需这样写！
+```javascript
+// 只发送部分JSON格式数据，代表只修改服务端实例这部分内容
+{
+    "timeLimitDate": "2088/8/8", // 修改到期时间到 2088/8/8
+    "stopCommand": "test_stop",  // 修改关服命令
+    "Xmx": "1000GB",             // 修改最大内存
+    "dockerConfig": {            // 注意：类似于Docker配置这种子对象，则必须全部写全！   
+        "dockerCommand": "",     // 必有。为空就行
+        "dockerImageName": "mcsd",      // 必有。修改目标实例镜像名
+        "dockerXmx": "1024",            // 必有。容器最大内存
+        "dockerPorts": "25565:25565",   // 必有。端口分配
+        "isDocker": true                // 必有。是否启动
+    }
+}
+```
+- 其中 `config` 也可以这样写：
+
+```javascript
+// 这里只修改模板服务端的到期时间与关闭命令
+{
+    "timeLimitDate": "2088/8/8", // 修改到期时间到 2088/8/8
+    "stopCommand": "test_stop",  // 修改关闭命令
+}
+```
+
+- 响应
+```json
+// 响应200代码创建成功，其他状态码则代表失败！
+{"status":200}
+```
+
+
+
 ##  删除用户
 - 权限: 仅限管理用户
 - 方式: `GET`
