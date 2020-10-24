@@ -334,7 +334,9 @@ config=JSON格式数据
     "timeLimitDate": "2088/8/8", // 修改到期时间到 2088/8/8
     "stopCommand": "test_stop",  // 修改关服命令
     "Xmx": "1000GB",             // 修改最大内存
-    "dockerConfig": {            // 注意：类似于Docker配置这种子对象，则必须全部写全！   
+    // 注意：如果写了类似于Docker配置这种子对象，则必须全部写全！  
+    // 但可以直接不写这个配置，则不会进行任何更改。
+    "dockerConfig": {             
         "dockerCommand": "",     // 必有。为空就行
         "dockerImageName": "mcsd",      // 必有。修改目标实例镜像名
         "dockerXmx": "1024",            // 必有。容器最大内存
