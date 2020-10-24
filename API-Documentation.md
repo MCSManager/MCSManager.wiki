@@ -197,7 +197,7 @@ http://127.0.0.1:23333/api/server_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
 http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
 ```
-- 响应
+- 响应格式一（8.6.15 之前）
 ```json
 {
     "status": 200,
@@ -221,6 +221,45 @@ http://127.0.0.1:23333/api/user_list/?apikey=5e72ce7f3f7240a895d973a4ff5246f1
     ]
 }
 ```
+
+- 响应格式二（含 8.6.15 之后）
+
+```json
+{
+    "status": 200,
+    "data": [
+        {
+            "username": "#master",
+            "createDate": "2019-9-12 9:25:32 PM",
+            "lastDate": "2020-10-24 9:40:31 PM",
+            "allowedServer": []
+        },
+        {
+            "username": "Public",
+            "createDate": "2020-1-27 11:34:45 AM",
+            "lastDate": "2020-10-24 9:05:08 PM",
+            "allowedServer": [
+                "FristMinecraftServer",
+                "Group_MainServer"
+            ]
+        },
+        {
+            "username": "TestUser",
+            "createDate": "2020-7-18 2:50:21 PM",
+            "lastDate": "2020-7-18 2:50:21 PM",
+            "allowedServer": [
+                "FristMinecraftServer",
+                "Group_MainServer",
+                "Group_MiniGameServer"
+            ]
+        }
+    ]
+}
+
+```
+
+
+
 <br />
 
 ## 创建用户
