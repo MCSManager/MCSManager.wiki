@@ -6,7 +6,8 @@
 1. 首先确保Node.js环境已经安装好，MCSManager已经能够以命令行程序形式启动。
 2. 下载WinSW服务安装工具 [https://github.com/winsw/winsw/releases/latest](https://github.com/winsw/winsw/releases/latest)，开始安装服务前按照自己所下载版本安装 [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-web-installer) 或者 [Windows Desktop Runtime 5](https://dotnet.microsoft.com/download/dotnet/5.0) 。 
 3. 将WinSW可执行文件命名为`mcsm.exe`，放入mcsm目录，并在该目录新建`mcsm.xml`写入以下内容
-```
+
+```xml
 <service>
   <id>mcsm</id>
   <name>MCSManager (powered by WinSW)</name>
@@ -35,7 +36,7 @@
 2. 在左侧栏选择当前服务器，双击`Application Request Routing Cache`，在右侧栏点击`Server Proxy Settings...`，勾选`Enable Proxy`然后应用。
 3. 在网站根目录打开或者新建`web.config`，替换为以下内容：
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
     <system.webServer>
@@ -55,14 +56,14 @@
 如需HTTPS代理，打开mcsm目录的`public\common`，编辑`URL.js`文件
 
 编辑前：
-```
+```js
 //Ws 默认协议
 MCSERVER.WS_PROTOCOL = "ws://";
 //HTTP 默认协议
 MCSERVER.HTTP_PROTOCOL = "http://";
 ```
 编辑后：
-```
+```js
 //Ws 默认协议
 MCSERVER.WS_PROTOCOL = "wss://";
 //HTTP 默认协议
