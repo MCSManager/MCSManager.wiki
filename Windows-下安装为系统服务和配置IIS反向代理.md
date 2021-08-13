@@ -12,7 +12,7 @@
   <id>mcsm</id>
   <name>MCSManager (powered by WinSW)</name>
   <description>MCSManager Service</description>
-  <executable>node</executable>
+  <executable>node_app.exe</executable>
   <arguments>app.js</arguments>
 </service>
 ```
