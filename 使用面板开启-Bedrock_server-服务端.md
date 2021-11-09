@@ -57,4 +57,18 @@ LD_LIBRARY_PATH=. ./bedrock_server
 
 
 
+若使用 sh start.sh 依然无法启动
+-------
+1.执行bash start.sh
+
+2.执行./start.sh
+
+3.执行source start.sh
+
+若还是行不通可以试试将服务器文件bedrock_server权限更改为777再试一次
+
+若你使用的是官网Linux服务器文件，请将Linux系统换为ubuntu系统，Mincraft官方指定的基岩版Linux服务器系统是ubuntu，若想用官方服务器的同时用其他Linux系统可以参考此文章。
+
+https://zhuanlan.zhihu.com/p/345012812
+
 <br>
