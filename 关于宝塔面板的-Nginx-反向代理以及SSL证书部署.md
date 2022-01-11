@@ -14,7 +14,7 @@ MCSM# https://github.com/Suwings/MCSManager
 面板需要一个 Websocket 链接，一个 http 链接。所以你需要将此两个协议均代理。  
 
   
-**MCSM面板配置(当前面板版本 8.6.7)**  
+**MCSM面板配置(仅8.7.0之前版本需要)**  
   
 面板默认端口是 `23333`，无需修改。  
   
