@@ -402,6 +402,8 @@ user.dataModel.apikey         // apikey 为 string 类型，存放的是 API key
 **欢迎您对此面板进行改造，升级又或商用，此项目均不收取任何费用与分成** ，完全供您打造，若您有兴趣，则可以在此面板基础之上打造出属于您自己的专业面板。
 
 
+**但是，您必须保留原作者声明与相关版权声明，不得二次开发后声明 “自研”，“原创” 等字样。**
+
 Github 项目地址：[https://github.com/Suwings/MCSManager](https://github.com/Suwings/MCSManager)
 
 
