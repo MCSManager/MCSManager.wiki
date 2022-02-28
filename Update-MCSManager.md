@@ -8,9 +8,14 @@
 
 如果您采用一键脚本更新，那么将天然支持 git 自动更新，前往 `/opt/mcsmanager/web` 和 `/opt/mcsmanager/daemon` 分别执行 git 拉取命令即可。
 
-`bash
+```bash
+systemctl stop mcsm-{web,daemon}
+cd /opt/mcsmanager/web
 git pull
-`
+cd /opt/mcsmanager/daemon
+git pull
+systemctl start mcsm-{web,daemon}
+```
 
 如果您采用手动自定义安装，则需要手动进入两个目录中，执行 `git pull` 命令即可。
 
