@@ -30,8 +30,10 @@
 systemctl stop mcsm-{web,daemon}
 cd /opt/mcsmanager/web
 git pull
+npm install
 cd /opt/mcsmanager/daemon
 git pull
+npm install
 systemctl start mcsm-{web,daemon}
 ```
 
