@@ -6,7 +6,7 @@
 
 <br />
 
-### 备份
+### 备份（重要）
 
 如果您担心更新导致数据丢失，先将 `web/data`，`daemon/data`两个目录移动到其他**上层**目录。
 
@@ -40,3 +40,16 @@ systemctl start mcsm-{web,daemon}
 如果有多个节点，则需要覆盖所有 daemon 文件。
 
 **Linux 更新注意：** 请勿使用一键安装脚本来更新，这样做的后果将会导致您的数据全部丢失。
+
+
+<br />
+
+### Linux 全新更新
+
+如果您在进行 pull 操作时一直失败，那么你应该重新安装面板。首先使用 `systemctl stop mcsm-{web,daemon}` 停止面板，再从官方网站的安装脚本安装。
+
+**必须备份数据！先将 `/opt/mcsmanager/web/data`，`/opt/mcsmanager/daemon/data` 两个目录移动到其他**非 mcsmanager**目录下临时存放。**
+
+使用一键安装脚本，强制性覆盖安装，再将两个 data 目录移动回到原处即可。
+
+<br />
