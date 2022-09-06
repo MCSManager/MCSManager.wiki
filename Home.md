@@ -1,6 +1,1 @@
-# 欢迎阅读
-
-文档已整理并有专门的文档网站，请前往：https://docs.mcsmanager.com/
-
-
-> 所有文档均为中文，无英语和其他语言版本。
+Work in progress
