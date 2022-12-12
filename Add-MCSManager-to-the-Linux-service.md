@@ -4,6 +4,7 @@
 If you installed `MCSManager` manually, it is recommended that you configure `MCSManager` as a system service.
 
 
+Commands:
 
 vim /etc/systemd/system/mcsm-daemon.service
 
