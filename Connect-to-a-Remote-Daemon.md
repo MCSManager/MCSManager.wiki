@@ -3,9 +3,9 @@
 
 ## Where is Token?
 
-Linux: /opt/mcsmanager/daemon/data/Config/global.json
+Linux: `/opt/mcsmanager/daemon/data/Config/global.json`
 
-Windows: <you install path>/daemon/data/Config/global.json
+Windows: `"Install Dir"/daemon/data/Config/global.json`
 
 ```json5
 {
