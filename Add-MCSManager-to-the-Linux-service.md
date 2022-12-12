@@ -4,7 +4,7 @@
 If you installed `MCSManager` manually, it is recommended that you configure `MCSManager` as a system service.
 
 
-Commands:
+## Steps:
 
 vim /etc/systemd/system/mcsm-daemon.service
 
@@ -41,7 +41,7 @@ WantedBy=multi-user.target
 ```
 
 
-Use:
+## Use:
 
 ```
 systemctl enable mcsm-{daemon,web}.service
