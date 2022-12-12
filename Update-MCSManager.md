@@ -32,5 +32,6 @@ Already up to date.
 
 ### Windows
 
-Go to https://mcsmanager.com/ to download the latest zip file.
-**Overwrite** the original file.
+1. Go to https://mcsmanager.com/ to download the latest zip file.
+
+2. **Overwrite** the original file.
